@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis SOCA Kegawatdaruratan</title>
+<meta name="claude:search" content="Bank soal interaktif SOCA kegawatdaruratan berisi 100 kasus klinis dalam 10 segmen tentang syok, trauma toraks, trauma abdomen, trauma kepala dan spinal, serta kegawatdaruratan kardiovaskular. Pengguna membaca skenario dengan monitor tanda vital, EKG, dan gambar radiologi real case, memilih jawaban A sampai E, lalu membaca pembahasan lengkap; progres tersimpan di perangkat. Tampilan bergaya monitor IGD dengan aksen merah, mirip question bank UKMPPD.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#15181e,#e9ecf1);--mut:light-dark(#596170,#9ba4b3);--line:light-dark(#e2e5eb,#272c36);--card:light-dark(#f4f5f7,#171b22);--red:light-dark(#c8102e,#ff4d5e);--redbg:light-dark(#fdecee,#3a1419);--ok:light-dark(#0b7a4b,#3ccf8e);--okbg:light-dark(#e7f6ef,#10301f);--warn:light-dark(#b25e00,#ffb347);--mon:#0a0e13}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--red)}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#c8102e;color:#fff}
+.top .wrap{padding-top:18px;padding-bottom:16px}
+.tb{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(26px,4.4vw,42px);font-weight:800}
+.top p{margin:4px 0 0;opacity:.92;font-size:16px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(0,0,0,.22);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.back{background:rgba(0,0,0,.22);border:0;color:#fff;border-radius:10px;min-height:44px;padding:8px 14px;font-weight:700}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:14px 0 2px}
+.chip{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:700}
+.chip.cur{background:#fff;color:#c8102e;border-color:#fff}
+.chip.ok{background:#0b7a4b;border-color:#0b7a4b}
+.chip.no{background:#5b0614;border-color:#5b0614}
+.chip.cur.ok,.chip.cur.no{outline:3px solid #fff;outline-offset:2px}
+.bar{height:6px;background:rgba(255,255,255,.25)}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .4s}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="tb">
+      <div id="hTitle">
+        <h1>Kuis SOCA Kegawatdaruratan</h1>
+        <p>100 kasus klinis · 10 segmen · jawabanmu tersimpan di perangkat ini</p>
+      </div>
+      <div class="pills" aria-live="polite" id="pills"></div>
+    </div>
+    <nav class="chips hide" id="chips" aria-label="Navigasi soal dalam segmen"></nav>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+</header>
+
+<style>
+main{padding:24px 0 40px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+.stat{background:var(--mon);color:#fff;border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:500 12px "JetBrains Mono",monospace;color:#8b95a5}
+.stat span{font:700 clamp(26px,4vw,36px) "JetBrains Mono",monospace;line-height:1.15}
+.s-ok span{color:#3ce07a}.s-no span{color:#ff5a6a}.s-acc span{color:#4fd6ff}.s-seg span{color:#ffd24a}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 26px}
+.home h2{font-size:26px;margin:0 0 12px}
+.segs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:28px}
+.seg{border:2px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;background:var(--bg)}
+.seg.done{border-color:var(--ok)}
+.seg h3{font-size:20px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.seg h3 small{font:600 14px "Source Sans 3",sans-serif;color:var(--mut)}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.cells i{height:10px;border-radius:3px;background:var(--line)}
+.cells i.ok{background:var(--ok)}.cells i.no{background:var(--red)}
+.seg .tags{font-size:13px;color:var(--mut)}
+.seg .row{display:flex;gap:8px;flex-wrap:wrap}
+.weak{margin:0 0 26px;padding:0;list-style:none;display:grid;gap:6px}
+.weak button{width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px}
+.weak button:hover{border-color:var(--red)}
+.weak em{font-style:normal;color:var(--mut);font-size:14px;margin-right:6px}
+.more{margin:-18px 0 26px}.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.reset{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.confirm{background:var(--redbg);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+</style>
+
+<style>
+.case-h{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.case-h h2{font-size:clamp(26px,4vw,36px);font-weight:800}
+.lvl{font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;border:1.5px solid currentColor}
+.lvl.s1{color:var(--mut)}.lvl.s2{color:var(--warn)}.lvl.s3{color:var(--red)}
+.topic{font-size:14px;font-weight:700;background:var(--card);padding:4px 12px;border-radius:999px}
+.pt{font-weight:700;font-size:18px;margin:0 0 10px}
+.mon{background:var(--mon);border-radius:14px;padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:0 0 18px}
+.vit{border-left:3px solid #2a313c;padding:2px 10px}
+.vit b{display:block;font:500 12px "JetBrains Mono",monospace;color:#8b95a5}
+.vit span{font:700 clamp(22px,3.2vw,30px) "JetBrains Mono",monospace;line-height:1.15}
+.vit small{font:500 12px "JetBrains Mono",monospace;color:#8b95a5;margin-left:4px}
+.v-hr span{color:#3ce07a}.v-bp span{color:#ff5a6a}.v-sp span{color:#4fd6ff}.v-rr span{color:#ffd24a}.v-t span{color:#f2f2f2}.v-gcs span{color:#c9a6ff}
+.vit.alarm{border-left-color:#ff3347;animation:blink 1.6s infinite}
+@keyframes blink{50%{border-left-color:#5a1820}}
+.stem{margin:0 0 12px;max-width:80ch}
+.find{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:6px}
+.find li{background:var(--card);border-radius:8px;padding:8px 12px;font-size:16px}
+.find li b{margin-right:6px}
+figure{margin:0 0 20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+figure .img{background:#fff;overflow-x:auto}
+figure .img.dark{background:#000}
+figure svg{display:block;width:100%;height:auto}
+figure .img.scroll svg{min-width:640px}
+figure .img.sq svg{max-width:400px;margin:0 auto}
+figure .photo{background:#000;display:flex;justify-content:center}
+figure .photo img{display:block;max-width:100%;max-height:560px;height:auto;cursor:zoom-in}
+figure .photo img.big{max-height:none;cursor:zoom-out}
+figcaption{font-size:14px;color:var(--mut);padding:10px 14px}
+figcaption .cr{display:block;font-size:13px;margin-top:2px}
+.ex-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:14px}
+.ex-cell{background:var(--bg);border-radius:10px;padding:10px 12px}
+.ex-cell b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.ex-cell span{font:700 22px "JetBrains Mono",monospace}
+.bars{padding:14px;display:grid;gap:8px}
+.br{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.br .tr{position:relative;height:22px;background:var(--bg);border-radius:6px}
+.br .tr i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:6px}
+.br .tr .lim{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.tl{list-style:none;margin:0;padding:14px}
+.tl li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:8px 0 8px 14px;border-left:3px solid var(--line);margin-left:6px;position:relative}
+.tl li::before{content:"";position:absolute;left:-8px;top:14px;width:13px;height:13px;border-radius:50%;background:var(--red)}
+.tl b{font:700 15px "JetBrains Mono",monospace}
+</style>
+
+<style>
+.q{font-family:Archivo,sans-serif;font-weight:600;font-size:clamp(19px,2.4vw,23px);line-height:1.3;margin:6px 0 14px;max-width:72ch}
+.opts{display:grid;gap:10px;margin:0 0 16px}
+.opt{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);transition:border-color .15s,background .15s}
+.opt:hover:not([disabled]){border-color:var(--mut)}
+.opt .k{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--card);font-weight:700;font-family:Archivo,sans-serif}
+.opt.sel{border-color:var(--red);background:var(--redbg)}
+.opt.sel .k{background:var(--red);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--redbg)}
+.opt.wrong .k{background:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.opt[disabled]:not(.right):not(.wrong){opacity:.6}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.btn{min-height:48px;padding:10px 20px;border-radius:12px;border:0;font-weight:700;font-size:17px}
+.btn.pri{background:var(--red);color:#fff}
+.btn.pri[disabled]{opacity:.4;cursor:not-allowed}
+.btn.sec{background:var(--card);border:2px solid var(--line)}
+.btn.sm{min-height:44px;padding:8px 14px;font-size:15px}
+.hint{font-size:14px;color:var(--mut)}
+</style>
+
+<style>
+.fb{border-radius:16px;overflow:hidden;border:2px solid var(--line);margin-bottom:22px}
+.fb-h{padding:16px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fb-h.ok{background:var(--okbg);color:var(--ok)}.fb-h.no{background:var(--redbg);color:var(--red)}
+.fb-h h3{font-size:24px;font-weight:800}
+.fb-h p{margin:0;color:var(--ink);font-weight:600}
+.fb-b{padding:6px 18px 18px}
+.blk{padding:14px 0;border-top:1px solid var(--line)}
+.blk:first-child{border-top:0}
+.blk h4,.miss h4{font-size:15px;margin:0 0 8px;color:var(--red);font-weight:800}
+.blk p{margin:0;max-width:80ch}
+.miss{background:var(--redbg);border-radius:12px;padding:12px 14px;margin-top:12px}
+.miss p{margin:0}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0;padding:0;list-style:none}
+.chain li{background:var(--card);border-radius:8px;padding:6px 10px;font-size:15px}
+.chain li+li::before{content:"→";margin-right:8px;color:var(--red);font-weight:800}
+.why{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.why li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;font-size:16px}
+.why .k{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:var(--card);font-weight:700;font-size:14px}
+.why li.c .k{background:var(--ok);color:#fff}
+.why li.u .k{background:var(--red);color:#fff}
+ul.pl{margin:0;padding-left:20px}ul.pl li{margin:3px 0}
+.keys{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.keys li{border-left:4px solid var(--red);padding:6px 12px;background:var(--card);border-radius:0 8px 8px 0;font-weight:600}
+.links{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.links a{display:block;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
+.links a:hover{border-color:var(--red)}
+.links a small{display:block;color:var(--mut);font-size:13px}
+.res .big{font:800 clamp(56px,10vw,96px) Archivo,sans-serif;color:var(--red);line-height:1}
+.res .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:20px 0}
+.res .it{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--card);border:0;text-align:left;width:100%;min-height:48px}
+.res .it em{font-style:normal;font-weight:700;font-size:13px;padding:2px 8px;border-radius:6px;flex:none}
+.res .it em.ok{background:var(--okbg);color:var(--ok)}.res .it em.no{background:var(--redbg);color:var(--red)}.res .it em.na{background:var(--bg);color:var(--mut)}
+</style>
+<main class="wrap" id="app"><p id="loading">Memuat bank soal…</p></main>
+
+<style>
+.refs{background:var(--card);border-top:4px solid var(--red);padding:30px 0 40px}
+.refs h2{font-size:28px;margin-bottom:6px}
+.refs p{color:var(--mut);margin:0 0 16px;max-width:82ch;font-size:16px}
+.refs ol{margin:0;padding-left:22px;display:grid;gap:6px;font-size:15px;max-width:92ch}
+.refs .note{margin-top:18px;font-size:14px}
+</style>
+<section class="refs" id="refs">
+  <div class="wrap">
+    <h2>Daftar pustaka</h2>
+    <p>Pedoman yang menjadi dasar kunci jawaban. Link real case Radiopaedia dan LITFL di tiap soal muncul setelah kamu menjawab, karena judulnya biasanya menyebut diagnosis.</p>
+    <ol>
+      <li>American College of Surgeons Committee on Trauma. <i>Advanced Trauma Life Support (ATLS) Student Course Manual</i>, 10th ed. Chicago: ACS; 2018.</li>
+      <li>WHO/TDR. <a href="https://www.who.int/publications/i/item/9789241547871">Dengue: guidelines for diagnosis, treatment, prevention and control</a>. Geneva: WHO; 2009. CDC. <a href="https://www.cdc.gov/dengue/resources/dengue-clinician-guide_508.pdf">Dengue clinician guide</a>.</li>
+      <li>WHO. <a href="https://www.who.int/publications/i/item/9241593180">The treatment of diarrhoea: a manual for physicians and other senior health workers</a>, 4th rev. 2005.</li>
+      <li>Evans L, et al. Surviving Sepsis Campaign: International Guidelines 2021. <i>Crit Care Med</i>. 2021;49(11):e1063–e1143. <a href="https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-guidelines-2021">SCCM</a>.</li>
+      <li>Panchal AR, et al. 2020 AHA Guidelines: Adult Basic and Advanced Life Support. <i>Circulation</i>. 2020;142(16 Suppl 2):S366–S468.</li>
+      <li>Byrne RA, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. <i>Eur Heart J</i>. 2023;44(38):3720–3826.</li>
+      <li>Konstantinides SV, et al. 2019 ESC Guidelines for acute pulmonary embolism. <i>Eur Heart J</i>. 2020;41(4):543–603.</li>
+      <li>McDonagh TA, et al. 2021 ESC Guidelines for heart failure. <i>Eur Heart J</i>. 2021;42(36):3599–3726.</li>
+      <li>Greenberg SM, et al. 2022 AHA/ASA Guideline for spontaneous intracerebral hemorrhage. <i>Stroke</i>. 2022;53(7):e282–e361.</li>
+      <li>Carney N, et al. Guidelines for the Management of Severe Traumatic Brain Injury, 4th ed. <i>Neurosurgery</i>. 2017;80(1):6–15.</li>
+      <li>Walters BC, et al. Guidelines for the management of acute cervical spine and spinal cord injuries: 2013 update. <i>Neurosurgery</i>. 2013;60(CN_suppl_1):82–91.</li>
+      <li>de Franchis R, et al. Baveno VII – Renewing consensus in portal hypertension. <i>J Hepatol</i>. 2022;76(4):959–974.</li>
+      <li>Resuscitation Council UK. <a href="https://www.resus.org.uk/library/additional-guidance/guidance-anaphylaxis/emergency-treatment">Emergency treatment of anaphylaxis</a>. 2021.</li>
+      <li>CRASH-2 collaborators. The importance of early treatment with tranexamic acid in bleeding trauma patients. <i>Lancet</i>. 2011;377(9771):1096–1101.</li>
+      <li>Burns E, Buttner R. <a href="https://litfl.com/ecg-library/">LITFL ECG Library</a>. <a href="https://radiopaedia.org/">Radiopaedia.org</a> (artikel dan case study, CC BY-NC-SA).</li>
+    </ol>
+    <p class="note">Gambar radiologi berasal dari Wikimedia Commons (kasus nyata, lisensi tercantum di bawah tiap gambar). EKG dan sebagian skema digambar ulang sesuai skenario. Kuis ini alat belajar dan tidak menggantikan pedoman resmi institusimu.</p>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LET='ABCDE',LV=['Sedang','Sulit','Sangat sulit (HOTS)'];
+
+/* ---------- ECG engine ---------- */
+const g=(x,s)=>Math.exp(-(x*x)/(2*s*s));
+const sm=(x,a,b)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+function beatV(d,p){const w=p.w||1,tt=p.tt||.29;
+  let v=-(p.q||0)*g(d+.026*w,.009*w)+(p.r||0)*g(d,.011*w)-(p.s||0)*g(d-.03*w,.011*w)+(p.rp||0)*g(d-.062*w,.012*w);
+  if(p.st)v+=p.st*sm(d,.045*w,.075*w)*(1-sm(d,tt+.01,tt+.13));
+  return v+(p.t||0)*g(d-tt-(w-1)*.05,p.ts||.055)}
+function val(t,n,lp,R){let v=0;const pa=lp.pa??.12;
+  for(const tp of R.P){const d=t-tp;if(d>-.12&&d<.12)v+=pa*g(d,.026)}
+  for(const b of R.B){const d=t-b.t;if(d<-.2||d>.8)continue;const o=b.o?(b.o[n]||b.o._||{}):{};v+=beatV(d,{...lp,...o})*(b.s??1)}
+  return v}
+function sinus(hr,po,t0=.3){const B=[],P=[];for(let t=t0;t<11;t+=60/hr){B.push({t});P.push(t-po)}return{B,P}}
+function tr(x0,yb,t0,secs,n,lp,R){let d='';for(let t=t0;t<=t0+secs+1e-9;t+=.004){d+=(d?'L':'M')+(x0+(t-t0)*100).toFixed(1)+' '+(yb-val(t,n,lp,R)*40).toFixed(1)}return `<path d="${d}" fill="none" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/>`}
+let gid=0;
+function grid(w,h){const i=++gid;return `<defs><pattern id="s${i}" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="#f6d0d5" stroke-width=".5"/></pattern><pattern id="b${i}" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="url(#s${i})"/><path d="M20 0H0V20" fill="none" stroke="#e8a3ad" stroke-width="1"/></pattern></defs><rect width="${w}" height="${h}" fill="#fff"/><rect width="${w}" height="${h}" fill="url(#b${i})"/>`}
+const lab=(x,y,t)=>`<text x="${x}" y="${y}" font-family="Arial" font-size="13" font-weight="700" fill="#111">${t}</text>`;
+function ecg12(L,R,extra){const order=[['I','aVR','V1','V4'],['II','aVL','V2','V5'],['III','aVF','V3','V6']];
+  const H=extra?400:300;let s=`<svg viewBox="0 0 1000 ${H}" role="img" aria-label="EKG 12 sadapan">`+grid(1000,H);
+  order.forEach((row,r)=>row.forEach((n,c)=>{const yb=r*100+62;s+=tr(c*250,yb,c*2.5,2.5,n,L[n],R)+lab(c*250+6,r*100+18,n);if(c)s+=`<path d="M${c*250} ${yb-12}V${yb+12}" stroke="#111" stroke-width="1.5"/>`}));
+  if(extra)s+=tr(0,362,0,10,extra.n,extra.p,R)+lab(6,318,extra.n);
+  return s+'</svg>'}
+function strips(rows,R){const H=rows.length*130;let s=`<svg viewBox="0 0 1000 ${H}" role="img" aria-label="Strip ritme EKG">`+grid(1000,H);
+  rows.forEach((r,i)=>{s+=tr(0,i*130+80,0,10,r.n,r.p,R)+lab(6,i*130+18,r.n)});return s+'</svg>'}
+const fig=(svg,cap,cls='')=>`<figure><div class="img ${cls}">${svg}</div><figcaption>${cap}</figcaption></figure>`;
+const ECAP12='EKG 12 sadapan, 25 mm/detik, 10 mm/mV (digambar ulang sesuai skenario). Geser ke samping di layar kecil.';
+const ECAPS='Strip ritme 10 detik, 25 mm/detik (digambar ulang sesuai skenario). Geser ke samping di layar kecil.';
+const LN={I:{r:.6,s:.1,t:.3},II:{r:1,s:.2,t:.35},III:{r:.5,s:.2,t:.15},aVR:{r:-.7,pa:-.1,t:-.3},aVL:{r:.4,s:.2,t:.15},aVF:{r:.7,s:.2,t:.25},V1:{r:.2,s:.9,t:.1},V2:{r:.4,s:1.1,t:.3},V3:{r:.8,s:.8,t:.4},V4:{r:1.2,s:.5,t:.4},V5:{r:1.2,s:.3,t:.35},V6:{r:1,s:.2,t:.3}};
+function vtR(cf){const B=[],P=[];for(let t=.2;t<10.6;t+=60/180)B.push({t});for(let t=.1;t<10.6;t+=.8)P.push(t);
+  if(cf){const cap={II:{w:1,r:.9,s:.15,t:.3},V1:{w:1,r:.25,s:.8,t:.2}},fus={II:{w:1.7,r:1,s:.25,t:-.15},V1:{w:1.7,r:.2,s:1,t:.2}};
+    const i=Math.round(3.9/(60/180)),j=Math.round(7.2/(60/180));B[i].o=cap;B[j].o=fus;P.push(B[i].t-.16,B[j].t-.12)}
+  return{B,P}}
+const VTL=[{n:'II',p:{w:2.6,r:1.1,s:.35,t:-.5,pa:.08}},{n:'V1',p:{w:2.6,r:.12,s:1.2,t:.45,pa:.06}}];
+
+const EX={
+ spine:()=>{let v='';for(let i=0;i<10;i++){const y=20+i*34;v+=`<rect x="40" y="${y}" width="70" height="26" rx="5" fill="#7d7d7d"/><rect x="42" y="${y+27}" width="66" height="6" rx="2" fill="#cfcfcf"/><text x="10" y="${y+18}" font-family="Arial" font-size="12" fill="#bbb">T${i+1}</text>`}
+  return fig(`<svg viewBox="0 0 240 370" role="img" aria-label="Skema MRI sagital T2"><rect width="240" height="370" fill="#000"/>${v}<rect x="118" y="10" width="34" height="350" rx="12" fill="#f2f2f2"/><rect x="127" y="10" width="16" height="350" rx="8" fill="#8a8a8a"/><path d="M125 112 Q120 135 125 160 L145 160 Q150 135 145 112Z" fill="#f7f7f7"/><rect x="160" y="10" width="10" height="350" fill="#2a2a2a"/>${[...Array(10)].map((_,i)=>`<path d="M172 ${30+i*34} l40 -6 l0 16 l-40 4z" fill="#5c5c5c"/>`).join('')}</svg>`,'Skema MRI vertebra torakal potongan sagital T2 (ilustrasi, bukan citra pasien).','dark sq')},
+ dss:()=>`<figure><div class="ex-row">${[['Ht','50%','34%'],['TD','80/64','76/58'],['HR','132','142'],['Urin','—','5 mL/jam']].map(([k,a,b])=>`<div class="ex-cell"><b>${k}: masuk → 2 jam</b><span>${a}</span> <span style="color:var(--mut)">→</span> <span>${b}</span></div>`).join('')}</div><figcaption>Tren laboratorium dan tanda vital sebelum dan sesudah resusitasi cairan.</figcaption></figure>`,
+ ct:()=>fig(`<svg viewBox="0 0 300 310" role="img" aria-label="Skema CT kepala aksial"><rect width="300" height="310" fill="#000"/><ellipse cx="150" cy="155" rx="114" ry="134" fill="#e9e9e9"/><ellipse cx="150" cy="155" rx="104" ry="124" fill="#6e6e6e"/><path d="M47 98 Q100 152 47 214 Q38 155 47 98Z" fill="#d9d9d9"/><path d="M150 32 Q174 150 154 280" stroke="#a8a8a8" stroke-width="2" fill="none"/><ellipse cx="142" cy="148" rx="6" ry="20" fill="#1e1e1e"/><ellipse cx="190" cy="152" rx="12" ry="28" fill="#1e1e1e"/><text x="10" y="22" font-family="Arial" font-size="14" fill="#fff">R</text><text x="280" y="22" font-family="Arial" font-size="14" fill="#fff">L</text></svg>`,'Skema CT kepala aksial tanpa kontras (ilustrasi). Sisi kiri gambar adalah sisi kanan pasien.','dark sq'),
+ ecgRV:()=>{const L={I:{r:.5,s:.1,st:-.12,t:-.1},II:{q:.1,r:1,st:.2,t:.45},III:{q:.25,r:.8,st:.3,t:.55},aVR:{r:-.6,pa:-.1,st:-.05,t:-.2},aVL:{r:.4,s:.2,st:-.25,t:-.2},aVF:{q:.15,r:.9,st:.25,t:.5},V1:{r:.2,s:.9,st:.1,t:.1},V2:{r:.4,s:1.1,t:.3},V3:{r:.8,s:.8,t:.4},V4:{r:1.2,s:.5,t:.4},V5:{r:1.2,s:.3,st:-.05,t:.3},V6:{r:1,s:.2,st:-.05,t:.25}};
+  return fig(ecg12(L,sinus(52,.17),{n:'V4R',p:{r:.3,s:.6,st:.15,t:.35}}),'EKG 12 sadapan + sadapan kanan V4R. '+ECAP12,'scroll')},
+ chest:()=>{const rows=[['Awal (insersi)',1100,null],['Jam ke-1',260,200],['Jam ke-2',240,200],['Jam ke-3',230,200]];
+  return `<figure><div class="bars">${rows.map(([k,v,l])=>{const max=l?400:1600;return `<div class="br"><span>${k}</span><div class="tr"><i style="width:${v/max*100}%"></i><span class="lim" style="left:${(l||1500)/max*100}%"></span></div><b>${v.toLocaleString('id-ID')} mL</b></div>`}).join('')}</div><figcaption>Produksi chest tube. Garis hitam: ambang 1.500 mL (baris awal) dan 200 mL/jam (baris per jam).</figcaption></figure>`},
+ ecgPE:()=>{const L={I:{r:.6,s:.45,t:.15},II:{r:.8,s:.2,t:.2},III:{q:.22,r:.5,s:.1,t:-.25},aVR:{r:-.5,pa:-.1,t:-.1},aVL:{r:.3,s:.3,t:.05},aVF:{q:.1,r:.6,t:-.12},V1:{r:.25,s:.3,rp:.35,t:-.3},V2:{r:.5,s:.8,t:-.3},V3:{r:.7,s:.6,t:-.25},V4:{r:1,s:.4,t:-.15},V5:{r:1.1,s:.3,t:.2},V6:{r:.9,s:.3,t:.2}};
+  return fig(ecg12(L,sinus(130,.12),{n:'II (ritme)',p:{r:.8,s:.2,t:.2}}),ECAP12,'scroll')},
+ efast:()=>fig(`<svg viewBox="0 0 320 300" role="img" aria-label="Diagram jendela eFAST"><rect width="320" height="300" fill="#fff"/><path d="M110 20 Q160 6 210 20 L232 70 Q262 80 262 120 L246 260 Q160 290 74 260 L58 120 Q58 80 88 70Z" fill="#f1e4dc" stroke="#9a8577" stroke-width="2"/>${[[118,92,'Paru kanan'],[202,92,'Paru kiri'],[160,128,'Subxifoid'],[96,168,'RUQ (Morison)'],[224,168,'LUQ (splenorenal)'],[160,240,'Pelvis']].map(([x,y,t])=>`<circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="#111" stroke-width="2"/><path d="M${x-6} ${y}h12" stroke="#111" stroke-width="3"/><text x="${x}" y="${y+28}" text-anchor="middle" font-family="Arial" font-size="11" fill="#111">${t}</text>`).join('')}</svg>`,'Hasil eFAST pasien: tanda (–) berarti tidak ada cairan bebas atau pneumotoraks di jendela tersebut.','sq'),
+ ecgCHB:()=>{const R={P:[],B:[]};for(let t=.15;t<10.5;t+=60/92)R.P.push(t);for(let t=.55;t<11;t+=60/34)R.B.push({t});
+  return fig(strips([{n:'II',p:{w:2.2,r:.9,s:.45,t:-.35,pa:.15}}],R),'Strip ritme sadapan II. '+ECAPS+' Hitung sendiri laju P dan QRS.','scroll')},
+ ana:()=>`<figure><ol class="tl">${[['T+0′','Seftriakson IV. Urtikaria, angioedema bibir, mengi. TD 68/40'],['T+3′','Adrenalin 0,5 mg IM (paha anterolateral)'],['T+8′','Adrenalin 0,5 mg IM ulangan, O₂, kristaloid mulai'],['T+15′','Kristaloid total 2 L, infus adrenalin IV dititrasi'],['T+35′','TD 72/44, HR 64. Belum ada perbaikan bermakna']].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol><figcaption>Kronologi tatalaksana yang sudah diberikan.</figcaption></figure>`,
+ tamp:()=>fig(`<svg viewBox="0 0 320 250" role="img" aria-label="Skema eFAST subxifoid"><rect width="320" height="250" fill="#000"/><defs><radialGradient id="us" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#6a6a6a"/><stop offset="1" stop-color="#2b2b2b"/></radialGradient></defs><path d="M160 8 L22 236 A200 200 0 0 0 298 236Z" fill="url(#us)"/><path d="M160 8 L70 150 Q160 90 250 150Z" fill="#8c8c8c" opacity=".7"/><ellipse cx="160" cy="168" rx="100" ry="58" fill="#050505"/><ellipse cx="160" cy="170" rx="80" ry="44" fill="#9b9b9b"/><path d="M96 168 Q120 150 150 158 Q130 168 150 182 Q120 190 96 172Z" fill="#141414"/><ellipse cx="200" cy="172" rx="30" ry="24" fill="#141414"/><text x="160" y="70" text-anchor="middle" font-family="Arial" font-size="12" fill="#fff">hati</text><text x="122" y="174" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">RV</text><text x="200" y="176" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">LV</text><text x="160" y="244" text-anchor="middle" font-family="Arial" font-size="11" fill="#fff">zona anekoik mengelilingi jantung</text></svg>`,'Skema eFAST jendela subxifoid saat diastol (ilustrasi, bukan citra pasien).','dark sq'),
+ ecgVT:()=>fig(strips(VTL,vtR(false)),'Strip sadapan II dan V1. '+ECAPS,'scroll'),
+ ecgVTcf:()=>fig(strips(VTL,vtR(true)),'Strip sadapan II dan V1. '+ECAPS+' Perhatikan kompleks yang berbeda bentuk.','scroll'),
+ ecgAnt:()=>{const L={I:{r:.6,s:.1,st:.12,t:.35},II:{r:.8,s:.2,t:.3},III:{r:.3,s:.3,st:-.15,t:-.1},aVR:{r:-.6,pa:-.1,t:-.3},aVL:{r:.5,s:.1,st:.15,t:.3},aVF:{r:.5,s:.2,st:-.1,t:0},V1:{r:.1,s:.7,st:.3,t:.5},V2:{r:.15,s:.6,st:.45,t:.7},V3:{r:.2,s:.5,st:.45,t:.75},V4:{r:.4,s:.4,st:.35,t:.6},V5:{r:.8,s:.2,st:.2,t:.4},V6:{r:.9,s:.1,st:.05,t:.3}};
+  return fig(ecg12(L,sinus(96,.15),{n:'II (ritme)',p:{r:.8,s:.2,t:.3}}),ECAP12,'scroll')},
+ ecgLM:()=>{const L={I:{r:.7,s:.1,st:-.15,t:.1},II:{r:1,s:.2,st:-.2,t:.1},III:{r:.4,s:.2,st:-.05,t:.05},aVR:{r:-.7,pa:-.1,st:.25,t:-.1},aVL:{r:.4,s:.2,st:-.05,t:.05},aVF:{r:.7,s:.2,st:-.12,t:.05},V1:{r:.2,s:.9,st:.1,t:.1},V2:{r:.4,s:1,st:-.05,t:.2},V3:{r:.7,s:.7,st:-.12,t:.15},V4:{r:1.2,s:.4,st:-.2,t:.1},V5:{r:1.3,s:.2,st:-.22,t:.05},V6:{r:1.1,s:.1,st:-.18,t:.05}};
+  return fig(ecg12(L,sinus(112,.13),{n:'II (ritme)',p:{r:1,s:.2,st:-.2,t:.1}}),ECAP12,'scroll')},
+ ecgPost:()=>{const L={...LN,V1:{r:.7,s:.2,st:-.2,t:.35},V2:{r:1.1,s:.3,st:-.25,t:.45},V3:{r:1.2,s:.3,st:-.18,t:.4}};
+  return fig(ecg12(L,sinus(84,.16),{n:'II (ritme)',p:LN.II}),ECAP12,'scroll')},
+ ecgSB:()=>fig(strips([{n:'II',p:LN.II}],sinus(36,.16,.5)),'Strip ritme sadapan II. '+ECAPS,'scroll'),
+ ecgMob2:()=>{const pat=[1,1,0,1,0,1,1,0,1,0,1,1,0,1,0],R={P:[],B:[]};pat.forEach((c,i)=>{const t=.2+i*.714;R.P.push(t);if(c)R.B.push({t:t+.18})});
+  return fig(strips([{n:'II',p:{w:1.5,r:.8,s:.45,t:.25}},{n:'V1',p:{w:1.4,r:.2,s:.3,rp:.7,t:-.2,pa:.08}}],R),'Strip sadapan II dan V1. '+ECAPS,'scroll')},
+ ecgHyperK:()=>fig(strips([{n:'II',p:{w:2,r:.8,s:.4,t:1.1,ts:.035,tt:.33,pa:.04}},{n:'V2',p:{w:2,r:.3,s:1,t:1.2,ts:.035,tt:.33,pa:.03}}],sinus(38,.26,.5)),'Strip sadapan II dan V2. '+ECAPS,'scroll'),
+ ecgCHBn:()=>{const R={P:[],B:[]};for(let t=.15;t<10.5;t+=60/90)R.P.push(t);for(let t=.5;t<11;t+=60/44)R.B.push({t});
+  return fig(strips([{n:'II',p:{q:.15,r:1,s:.1,st:.2,t:.45,pa:.14}}],R),'Strip ritme sadapan II. '+ECAPS,'scroll')},
+ ecgTdP:()=>{const R={P:[.25,1.11],B:[{t:.4,o:{_:{tt:.46,t:.35}}},{t:1.26,o:{_:{tt:.46,t:.35}}}]};
+  for(let t=1.74,k=0;t<9.2;t+=.25,k++){const a=1.3*Math.sin(2*Math.PI*(t-1.74)/2.3+.4);R.B.push({t,o:{_:{w:2.3,r:a,s:-a*.2,t:-a*.3,q:0,st:0,tt:.2}}})}
+  return fig(strips([{n:'II',p:{r:1,s:.2,t:.35}}],R),'Strip monitor sadapan II saat episode. '+ECAPS,'scroll')},
+ ecgAlt:()=>{const L={};for(const k in LN){const p=LN[k];L[k]={...p,r:p.r*.35,s:(p.s||0)*.35,t:p.t*.4,pa:(p.pa??.12)*.6}}
+  const R=sinus(122,.12);R.B.forEach((b,i)=>b.s=i%2?.55:1);
+  return fig(ecg12(L,R,{n:'II (ritme)',p:L.II}),ECAP12,'scroll')}
+};
+
+/* ---------- data & state ---------- */
+let C=[],SEG=[],IM={};
+const KEY='soca-kgd-100-v1';
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+  if(!S||typeof S!=='object')S={};S.ans=S.ans||{};S.ord=S.ord||{};S.so=S.so||{};S.v=1;
+  if(!S.mig){try{const o=JSON.parse(localStorage.getItem('soca-set1-v1'));if(o&&o.ans)for(const k in o.ans)if(S.ans[k]==null)S.ans[k]=o.ans[k]}catch(e){}S.mig=1}
+  for(const c of C)if(!S.ord[c.id]||S.ord[c.id].length!==5)S.ord[c.id]=shuf(c.o.map(o=>o[0]));
+  for(let s=1;s<=10;s++){const ids=SEG[s].map(c=>c.id);if(!S.so[s]||S.so[s].length!==ids.length||S.so[s].some(i=>!ids.includes(i)))S.so[s]=shuf(ids)}
+  save()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const byId=id=>C.find(c=>c.id===id);
+const st=c=>S.ans[c.id]==null?'na':S.ans[c.id]===c.a?'ok':'no';
+function tally(list){let b=0,s=0;for(const c of list){const x=st(c);if(x==='ok')b++;else if(x==='no')s++}return{b,s,n:b+s}}
+
+/* ---------- views ---------- */
+let view={name:'home',seg:1,idx:0},sel=null,confirmAll=false;
+function setHash(h){if(location.hash!=='#'+h){skipHash=true;location.hash=h}}
+let skipHash=false;
+function pills(html){$('pills').innerHTML=html}
+function header(){
+  const all=tally(C);
+  if(view.name==='home'){
+    $('hTitle').innerHTML='<h1>Kuis SOCA Kegawatdaruratan</h1><p>100 kasus klinis · 10 segmen · jawabanmu tersimpan di perangkat ini</p>';
+    pills(`<span class="pill">Dikerjakan ${all.n}/100</span><span class="pill">Benar ${all.b}</span><span class="pill">Akurasi ${all.n?Math.round(all.b/all.n*100):0}%</span>`);
+    $('chips').classList.add('hide');$('prog').style.width=all.n+'%';return}
+  const list=S.so[view.seg].map(byId),t=tally(list);
+  $('hTitle').innerHTML=`<button class="back" id="home">← Semua segmen</button><h1 style="margin-top:10px">Segmen ${view.seg}</h1>`;
+  pills(`<span class="pill">Benar ${t.b}</span><span class="pill">Salah ${t.s}</span><span class="pill">Skor ${t.n?Math.round(t.b/t.n*100):0}%</span>`);
+  const ch=$('chips');ch.classList.remove('hide');
+  ch.innerHTML=list.map((c,i)=>{const x=st(c);return `<button class="chip ${x==='na'?'':x} ${view.name==='quiz'&&i===view.idx?'cur':''}" data-i="${i}" aria-label="Soal ${i+1}${x==='ok'?', benar':x==='no'?', salah':''}">${i+1}</button>`}).join('');
+  $('prog').style.width=t.n*10+'%'}
+
+function home(){
+  const all=tally(C),segDone=[...Array(10)].filter((_,i)=>SEG[i+1].every(c=>st(c)!=='na')).length;
+  const next=(()=>{for(let s=1;s<=10;s++){const i=S.so[s].findIndex(id=>S.ans[id]==null);if(i>=0)return{s,i}}return null})();
+  const wrong=C.filter(c=>st(c)==='no');
+  let h=`<section class="home"><div class="stats">
+   <div class="stat s-seg"><b>DIKERJAKAN</b><span>${all.n}</span><small style="color:#8b95a5;font-family:JetBrains Mono"> /100</small></div>
+   <div class="stat s-ok"><b>BENAR</b><span>${all.b}</span></div><div class="stat s-no"><b>SALAH</b><span>${all.s}</span></div>
+   <div class="stat s-acc"><b>AKURASI</b><span>${all.n?Math.round(all.b/all.n*100):0}%</span></div>
+   <div class="stat"><b>SEGMEN SELESAI</b><span>${segDone}/10</span></div></div>
+   <div class="cta">${next?`<button class="btn pri" id="cont" data-s="${next.s}" data-i="${next.i}">${all.n?'Lanjutkan':'Mulai'}: Segmen ${next.s}, soal ${next.i+1} →</button>`:'<b>Semua 100 soal sudah dikerjakan.</b>'}<span class="hint">Tiap segmen: 2 sedang, 5 sulit, 3 HOTS. Topik dan posisi jawaban diacak.</span></div>
+   <h2>Pilih segmen</h2><div class="segs">${[...Array(10)].map((_,k)=>{const s=k+1,list=S.so[s].map(byId),t=tally(list),done=t.n===10;
+     return `<article class="seg ${done?'done':''}"><h3>Segmen ${s}<small>${t.n}/10 · ${t.b} benar</small></h3><div class="cells">${list.map(c=>`<i class="${st(c)==='na'?'':st(c)}"></i>`).join('')}</div>
+     <div class="row"><button class="btn ${done?'sec':'pri'} sm" data-go="${s}">${t.n===0?'Mulai':done?'Review':'Lanjutkan'}</button>${t.n?`<button class="btn sec sm" data-res="${s}">Hasil</button>`:''}</div></article>`}).join('')}</div>`;
+  if(wrong.length){const li=c=>`<li><button data-jump="${c.id}"><em>Segmen ${c.seg}</em>${esc(c.topic)}</button></li>`;
+    h+=`<h2>Soal yang perlu diulang (${wrong.length})</h2><ul class="weak">${wrong.slice(0,6).map(li).join('')}</ul>${wrong.length>6?`<details class="more"><summary>Tampilkan ${wrong.length-6} lainnya</summary><ul class="weak">${wrong.slice(6).map(li).join('')}</ul></details>`:''}`}
+  h+=`<div class="reset">${confirmAll?`<div class="confirm"><b>Hapus semua jawaban di perangkat ini?</b><button class="btn pri sm" id="wipeYes">Ya, hapus</button><button class="btn sec sm" id="wipeNo">Batal</button></div>`:`<button class="btn sec sm" id="wipe">Hapus semua progres</button><span class="hint">Progres disimpan di browser perangkat ini saja.</span>`}</div></section>`;
+  $('app').innerHTML=h}
+
+const vit=(cls,k,v,u,al)=>`<div class="vit ${cls} ${al?'alarm':''}"><b>${k}</b><span>${esc(v)}</span>${u&&v!=='—'?`<small>${u}</small>`:''}</div>`;
+function imgFig(c,done){const m=IM[c.img];if(!m)return'';
+  return `<figure><div class="photo"><img src="${m.src}" alt="${esc(m.cap)}" loading="lazy" data-zoom></div><figcaption>${esc(m.cap)} — real case.${done?` <b>${esc(m.title)}</b>.`:''}<span class="cr">Gambar: ${esc(m.by)} · ${esc(m.lic)} · <a href="${esc(m.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>${done?'':' (judul berkas disembunyikan sampai kamu menjawab)'}</span></figcaption></figure>`}
+function quiz(){
+  const c=byId(S.so[view.seg][view.idx]),done=S.ans[c.id]!=null,pick=done?S.ans[c.id]:sel;
+  const ord=S.ord[c.id].map(id=>c.o.find(o=>o[0]===id)),A=new Set(c.al||[]);
+  let h=`<div class="case-h"><h2>Soal ${view.idx+1}</h2><span class="lvl s${c.lvl+1}">${LV[c.lvl]}</span>${done?`<span class="topic">${esc(c.topic)}</span>`:''}</div>
+  <p class="pt">${esc(c.pt)}</p>
+  <div class="mon" aria-label="Tanda vital">${vit('v-bp','TD',c.v.td,'mmHg',A.has('td'))}${vit('v-hr','HR',c.v.hr,'x/mnt',A.has('hr'))}${vit('v-rr','RR',c.v.rr,'x/mnt',A.has('rr'))}${vit('v-sp','SpO₂',c.v.sp,'%',A.has('sp'))}${vit('v-t','Suhu',c.v.t,'°C',false)}${vit('v-gcs','GCS',c.v.gcs,'',A.has('gcs'))}</div>
+  <p class="stem">${esc(c.stem)}</p>
+  ${c.f&&c.f.length?`<ul class="find">${c.f.map(([k,v])=>`<li><b>${esc(k)}:</b>${esc(v)}</li>`).join('')}</ul>`:''}
+  ${c.ex&&EX[c.ex]?EX[c.ex]():''}${c.img?imgFig(c,done):''}
+  <p class="q">${esc(c.q)}</p>
+  <div class="opts" role="radiogroup" aria-label="Pilihan jawaban">${ord.map((o,j)=>{let cl='';if(done){if(o[0]===c.a)cl='right';else if(o[0]===pick)cl='wrong'}else if(o[0]===pick)cl='sel';
+    return `<button class="opt ${cl}" role="radio" aria-checked="${o[0]===pick}" data-o="${o[0]}" ${done?'disabled':''}><span class="k">${LET[j]}</span><span>${esc(o[1])}</span></button>`}).join('')}</div>
+  <div class="act">${done?`<button class="btn pri" id="next">${view.idx===9?'Lihat hasil segmen':'Next →'}</button>`:`<button class="btn pri" id="check" ${pick?'':'disabled'}>Periksa Jawaban</button>`}${view.idx>0?'<button class="btn sec" id="prev">← Sebelumnya</button>':''}${done?'':'<span class="hint">Pintasan: 1–5 atau A–E, Enter untuk periksa, N untuk lanjut</span>'}</div>`;
+  if(done)h+=feedback(c,ord,pick);
+  $('app').innerHTML=h}
+function feedback(c,ord,pick){
+  const ok=pick===c.a,ci=ord.findIndex(o=>o[0]===c.a),pi=ord.findIndex(o=>o[0]===pick),r=ord[ci],m=ord[pi];
+  return `<section class="fb" aria-live="polite"><div class="fb-h ${ok?'ok':'no'}"><h3>${ok?'Benar':'Belum tepat'}</h3><p>Jawaban benar: ${LET[ci]}. ${esc(r[1])}</p></div><div class="fb-b">
+  ${ok?'':`<div class="miss"><h4>Kenapa pilihanmu (${LET[pi]}) keliru</h4><p>${esc(m[2])}</p></div>`}
+  <div class="blk"><h4>Clinical reasoning</h4><p>${esc(c.rs)}</p></div>
+  <div class="blk"><h4>Patofisiologi</h4><ol class="chain">${c.pa.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+  <div class="blk"><h4>Pembahasan tiap opsi</h4><ul class="why">${ord.map((o,j)=>`<li class="${o[0]===c.a?'c':o[0]===pick?'u':''}"><span class="k">${LET[j]}</span><span>${esc(o[2])}</span></li>`).join('')}</ul></div>
+  <div class="blk"><h4>Tatalaksana</h4><ul class="pl">${c.tx.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="blk"><h4>SOCA key points</h4><ul class="keys">${c.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="blk"><h4>Real case dan sumber pendukung</h4><ul class="links">${c.l.map(([t,u,s])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<small>${esc(s)}</small></a></li>`).join('')}</ul></div>
+  </div></section>`}
+function result(){
+  const list=S.so[view.seg].map(byId),t=tally(list),miss=list.filter(c=>st(c)==='no');
+  $('app').innerHTML=`<section class="res"><h2 style="font-size:30px;margin-bottom:10px">Hasil Segmen ${view.seg}</h2><div class="big">${t.b}/10</div><p>Benar ${t.b} · Salah ${t.s} · Belum ${10-t.n}</p>
+  <div class="grid">${list.map((c,i)=>{const x=st(c);return `<button class="it" data-i="${i}"><em class="${x}">${x==='ok'?'Benar':x==='no'?'Salah':'Belum'}</em><span>Soal ${i+1}${x==='na'?'':' · '+esc(c.topic)}</span></button>`}).join('')}</div>
+  ${miss.length?`<p><b>Topik untuk diulang:</b> ${miss.map(c=>esc(c.topic)).join('; ')}.</p>`:t.n===10?'<p><b>Sempurna.</b></p>':''}
+  <div class="act">${view.seg<10?`<button class="btn pri" data-go="${view.seg+1}">Segmen ${view.seg+1} →</button>`:''}<button class="btn sec" id="redo">Ulangi segmen ini (diacak ulang)</button>${miss.length?'<button class="btn sec" id="redoMiss">Ulangi yang salah saja</button>':''}<button class="btn sec" id="home2">Semua segmen</button></div></section>`}
+function render(){header();if(view.name==='home')home();else if(view.name==='quiz')quiz();else result();save()}
+function go(seg,idx=null){view.name='quiz';view.seg=seg;sel=null;
+  view.idx=idx??(()=>{const i=S.so[seg].findIndex(id=>S.ans[id]==null);return i<0?0:i})();setHash('seg-'+seg);render();scrollTo({top:0})}
+function toHome(){view.name='home';confirmAll=false;setHash('home');render();scrollTo({top:0})}
+function check(){const c=byId(S.so[view.seg][view.idx]);if(!sel||S.ans[c.id]!=null)return;S.ans[c.id]=sel;sel=null;render();const fb=document.querySelector('.fb');if(fb)fb.scrollIntoView({behavior:'smooth',block:'start'})}
+function next(){const ids=S.so[view.seg];const n=ids.findIndex((id,i)=>i>view.idx&&S.ans[id]==null);
+  if(n>=0){view.idx=n}else{const any=ids.findIndex(id=>S.ans[id]==null);if(any>=0&&any!==view.idx)view.idx=any;else{view.name='result'}}
+  sel=null;render();scrollTo({top:0})}
+
+document.addEventListener('click',e=>{
+  const im=e.target.closest('img[data-zoom]');if(im){im.classList.toggle('big');return}
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='home'||t.id==='home2')return toHome();
+  if(t.dataset.go)return go(+t.dataset.go);
+  if(t.dataset.res){view.name='result';view.seg=+t.dataset.res;setHash('seg-'+view.seg);render();scrollTo({top:0});return}
+  if(t.dataset.jump){const c=byId(t.dataset.jump);return go(c.seg,S.so[c.seg].indexOf(c.id))}
+  if(t.id==='cont')return go(+t.dataset.s,+t.dataset.i);
+  if(t.classList.contains('chip')||t.classList.contains('it')){view.name='quiz';view.idx=+t.dataset.i;sel=null;render();scrollTo({top:0});return}
+  if(t.classList.contains('opt')&&!t.disabled){sel=t.dataset.o;quiz();return}
+  if(t.id==='check')return check();
+  if(t.id==='next')return next();
+  if(t.id==='prev'){view.idx--;sel=null;render();scrollTo({top:0});return}
+  if(t.id==='redo'||t.id==='redoMiss'){for(const id of S.so[view.seg]){const c=byId(id);if(t.id==='redo'||st(c)==='no'){delete S.ans[id];S.ord[id]=shuf(c.o.map(o=>o[0]))}}if(t.id==='redo')S.so[view.seg]=shuf(S.so[view.seg]);return go(view.seg)}
+  if(t.id==='wipe'){confirmAll=true;home();return}
+  if(t.id==='wipeNo'){confirmAll=false;home();return}
+  if(t.id==='wipeYes'){S={mig:1};try{localStorage.removeItem(KEY)}catch(e){}load();confirmAll=false;render();return}
+});
+document.addEventListener('keydown',e=>{
+  if(view.name!=='quiz'||e.metaKey||e.ctrlKey||e.altKey)return;const c=byId(S.so[view.seg][view.idx]),done=S.ans[c.id]!=null,k=e.key.toLowerCase();
+  if(!done){let j='12345'.indexOf(k);if(j<0)j='abcde'.indexOf(k);if(j>=0&&k.length===1){sel=S.ord[c.id][j];quiz();return}
+    if(k==='enter'&&sel&&!(e.target.closest&&e.target.closest('a'))){e.preventDefault();check()}}
+  else if(k==='n'||k==='arrowright')next()});
+function route(){if(skipHash){skipHash=false;return}const m=/^#seg-(\d+)$/.exec(location.hash);if(m&&+m[1]>=1&&+m[1]<=10){view.seg=+m[1];view.name='quiz';const i=S.so[view.seg].findIndex(id=>S.ans[id]==null);view.idx=i<0?0:i;sel=null}else view.name='home';render()}
+addEventListener('hashchange',route);
+
+fetch('cases.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  C=d.cases;IM=d.images||{};SEG=[[]];for(let s=1;s<=10;s++)SEG[s]=C.filter(c=>c.seg===s);
+  load();route()}).catch(err=>{$('app').innerHTML=`<p>Bank soal gagal dimuat (${esc(err.message)}). Muat ulang halaman.</p>`});
+}
+</script>
+</body>
+</html>
